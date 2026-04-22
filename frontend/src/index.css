@@ -1,0 +1,317 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  min-height: 100vh;
+  color: #0f172a;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+body.dark-mode {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 24px 40px rgba(37, 99, 235, 0.12);
+}
+
+body.dark-mode .container {
+  background: #0b1120;
+  border-color: #1e3a8a;
+  box-shadow: 0 20px 35px rgba(2, 6, 23, 0.5);
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+}
+
+p {
+  color: #475569;
+}
+
+body.dark-mode p {
+  color: #cbd5e1;
+}
+
+.app-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #1d4ed8;
+  margin-bottom: 14px;
+}
+
+.card,
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+input,
+textarea,
+select,
+button {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  font-size: 15px;
+}
+
+input,
+textarea,
+select {
+  background: #f8fbff;
+  color: #0f172a;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #1e3a8a;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+button {
+  cursor: pointer;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease;
+}
+
+body.dark-mode .todo-item {
+  background: #111827;
+  border-color: #1e3a8a;
+}
+
+.todo-item:hover {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+}
+
+.todo-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 500;
+  width: 100%;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.delete-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.delete-btn:hover {
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.25);
+}
+
+.todo-meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.error {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #334155;
+}
+
+body.dark-mode .subtitle {
+  color: #cbd5e1;
+}
+
+.auth-link {
+  margin-top: 14px;
+}
+
+a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 14px;
+  border-radius: 10px;
+  color: #64748b;
+  background: #f8fbff;
+  border: 1px dashed #bfdbfe;
+}
+
+.board-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.inline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.board-card {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
+}
+
+body.dark-mode .board-card {
+  background: #111827;
+  border-color: #1e3a8a;
+}
+
+.board-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #1d4ed8;
+}
+
+.add-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.add-btn:hover {
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+}
+
+.logout-btn {
+  background: #eff6ff;
+  color: #1e3a8a;
+  border: 1px solid #bfdbfe;
+}
+
+.logout-btn:hover {
+  background: #dbeafe;
+  box-shadow: none;
+}
+
+.mode-btn {
+  background: #1d4ed8;
+}
+
+.action-group {
+  display: flex;
+  gap: 10px;
+}
+
+.status-column {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 14px;
+  min-height: 280px;
+}
+
+body.dark-mode .status-column {
+  background: #111827;
+  border-color: #1e3a8a;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.dark-mode .empty-state {
+  background: #0f172a;
+  border-color: #1e3a8a;
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  .container {
+    margin: 24px 14px;
+    width: auto;
+  }
+
+  .board-tools,
+  .kanban-grid {
+    grid-template-columns: 1fr;
+  }
+}
